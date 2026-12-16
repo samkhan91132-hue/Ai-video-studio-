@@ -25,3 +25,24 @@
 .lab-options small{font-size:10px;color:#9aabc0;margin-top:3px}
 .free-lab .lab-note{font-size:10px;color:#8e9eb3;margin:13px 0 0}
 @media(max-width:420px){.lab-options{grid-template-columns:1fr}}
+
+/* AI Video Studio 2.0 additions */
+.preset-row{display:flex;gap:9px;flex-wrap:wrap;margin:-4px 0 16px}
+.preset-button,.small-action{border:1px solid #3a4965;background:#202b43;color:#d8dff0;border-radius:9px;padding:9px 12px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
+.preset-button:hover,.small-action:hover{border-color:#8b7cff;color:#fff}
+.helper-note{color:#8494ad;font-size:10px;line-height:1.5;margin:10px 0 0}
+.library{margin-top:20px}
+.library-intro{font-size:12px;color:var(--muted);margin:-8px 0 15px}
+.import-button{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border:1px dashed #657596;border-radius:11px;color:#dcd7ff;background:#202742;font-size:13px;font-weight:800;cursor:pointer}
+.import-button input{display:none}
+.video-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.video-card{min-width:0;overflow:hidden;border:1px solid #34415d;background:#101a2b;border-radius:12px}
+.video-card video{display:block;width:100%;max-height:240px;background:#050914}
+.video-info{padding:10px}
+.video-info b,.video-info small{display:block;overflow-wrap:anywhere}
+.video-info b{font-size:11px;color:#e8edf7}
+.video-info small{font-size:9px;color:#8f9db3;margin-top:4px}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.small-action{text-decoration:none;padding:6px 9px;font-size:10px}
+.small-action.danger{color:#ffb3bb;border-color:#70434d}
+@media(max-width:560px){.video-library{grid-template-columns:1fr}.video-card video{max-height:320px}.preset-row>*{flex:1}}
