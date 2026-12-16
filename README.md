@@ -1,32 +1,36 @@
-# AI Video Studio — zero-budget starter
+# AI Video Studio 2.0 — free-first creator workspace
 
 A mobile-friendly static website hosted with GitHub Pages.
 
-## What works on this website
-- Responsive professional dark interface
-- Text-to-video / image-to-video planning modes
-- Image upload preview in the browser (max 5 MB)
-- Built-in prompt enhancer (template-based, not an AI API)
-- Demo concept preview
-- Save and clear concepts using browser localStorage
-- Link to a public Hugging Face community video lab for real generation
+## Version 2.0 features
+- Responsive prompt studio for text-to-video and image-to-video planning
+- Bobo & Kiki comedy prompt preset using the established panda and baby elephant designs
+- Built-in prompt improvement template and copy-to-clipboard workflow
+- Image reference preview in the browser
+- External Google Flow launch link
+- Import, preview, download and remove finished video files in a browser-local library
+- Save and reuse prompt ideas in browser localStorage
 
-## Real video generation
-The **Open free AI Video Lab** link opens [Hugging Face Fast Video Lab](https://huggingface.co/spaces/aloka307/fast-video-lab), a separate community Space. Its listing describes Wan2.1 Self-Forcing for text-to-video and Wan2.2 Fast Image Animator for image-to-video. Community availability can change.
+## Important generation limitation
+This is still a static front-end. It does not host or run a video-generation model and it is not connected to Google Flow's private generation interface or API. Google Flow opens as a separate external service. Generate and download the video there, then import the downloaded file into My Video Library on this site.
 
-Hugging Face documents a daily ZeroGPU allowance of 5 GPU-minutes for free accounts. Queues, model availability and actual generation time vary. Sign in on Hugging Face to use your eligible account quota. The linked Space processes prompts and images externally; review its privacy and terms before uploading anything sensitive.
+## Local storage and privacy
+- Imported videos are stored in IndexedDB in the current browser/device, not uploaded to a server.
+- Saved prompt ideas use localStorage in the current browser/device.
+- Clearing browser site data, using private browsing, or changing devices may remove or hide locally stored items. Keep original videos in your device Gallery or another backup.
+- Image previews are created locally in the browser. To use an image with an external generator, upload it separately to that service and review its privacy and terms first.
+- The starter library accepts video files up to 500 MB, subject to available browser/device storage.
 
-## Important limitations
-- This GitHub Pages site itself does not run an AI video model.
-- The local concept preview is not a video and does not create an MP4.
-- The external community Space is not owned or operated by this project.
-- No Hugging Face access token or paid API key is stored in this repository.
-- Saved concepts remain in the current browser/device.
+## Not included yet
+- Direct AI generation inside this website
+- Cloud accounts, synced galleries, server-side file storage or backend
+- Guaranteed free credits or guaranteed availability from external generators
+- Secure API integration (no API keys or secrets are stored in this repository)
 
 ## Project files
 - `index.html` — page structure
 - `styles.css` — responsive styling
-- `app.js` — browser-side demo behavior
+- `app.js` — prompt tools and browser-local library
 
 ## Hosting
-This project is a static website and can be hosted on GitHub Pages from the repository root. No build step is required.
+The project is a static website and can be hosted from the repository root using GitHub Pages. No build step is required.
