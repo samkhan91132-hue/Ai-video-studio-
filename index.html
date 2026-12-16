@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="AI Video Studio 3.0 — plan prompts, launch external AI video tools, and organize downloaded video projects on your device.">
-  <title>AI Video Studio 3.0</title>
+  <meta name="description" content="AI Video Studio 4.0 — plan prompts, launch external AI video tools, and organize downloaded video projects on your device.">
+  <title>AI Video Studio 4.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="AI Video Studio home"><span class="brand-mark">✦</span><span>AI Video <b>Studio</b></span></a>
-    <span class="demo-pill"><i></i> VERSION 3.0</span>
+    <span class="demo-pill"><i></i> VERSION 4.0</span>
   </header>
   <main class="shell">
     <section class="hero">
@@ -88,13 +88,37 @@
 <div class="section-heading"><div><div class="eyebrow">07 · WORKSPACE</div><h2>My projects</h2></div><span class="step-label">THIS DEVICE</span></div>
 <label class="field-label" for="projectName">Project name</label><input id="projectName" maxlength="70" placeholder="Bobo & Kiki — Banana Trouble"><button class="primary-button" id="saveProjectBtn" type="button">Save current project</button><div id="projectList" class="project-list"><div class="empty-state"><b>No projects saved yet</b><small>Save a project to reopen it later.</small></div></div><p class="helper-note">Projects are saved only in this browser on this device.</p></section>
 
+<section class="studio-tool card" id="productionDesk">
+<div class="section-heading"><div><div class="eyebrow">08 · PRODUCTION</div><h2>Shorts production dashboard</h2></div><span class="step-label">CREATOR WORKFLOW</span></div>
+<p class="library-intro">Track each stage of your Short. Your checklist is saved in this browser on this device.</p>
+<div class="production-progress"><div class="progress-track"><span id="productionProgressBar"></span></div><b id="productionProgressText">0 of 6 complete</b></div>
+<div class="production-checklist" id="productionChecklist">
+<label><input type="checkbox" data-task="idea"> <span><b>Idea selected</b><small>Choose the comedy or story idea.</small></span></label>
+<label><input type="checkbox" data-task="script"> <span><b>Scenes and dialogue prepared</b><small>Build your storyboard and character lines.</small></span></label>
+<label><input type="checkbox" data-task="prompt"> <span><b>Prompt pack copied or exported</b><small>Keep the final prompt ready for your generator.</small></span></label>
+<label><input type="checkbox" data-task="generated"> <span><b>Video generated</b><small>Create the clip in an external AI video service.</small></span></label>
+<label><input type="checkbox" data-task="edited"> <span><b>Video edited and checked</b><small>Review sound, visuals, timing and child-safety.</small></span></label>
+<label><input type="checkbox" data-task="published"> <span><b>Short uploaded</b><small>Review audience settings and publish on YouTube.</small></span></label>
+</div>
+<div class="reference-manager">
+<b>🐼🐘 Character reference quick access</b>
+<p>Choose your official Bobo and Kiki images to preview them here. These previews are temporary and are not uploaded or saved by this website. Upload the same reference images separately in Google Flow.</p>
+<div class="reference-grid">
+<label class="reference-upload">Bobo reference<input id="boboReference" type="file" accept="image/png,image/jpeg,image/webp"><img id="boboReferencePreview" alt="Bobo reference preview" class="reference-preview hidden"></label>
+<label class="reference-upload">Kiki reference<input id="kikiReference" type="file" accept="image/png,image/jpeg,image/webp"><img id="kikiReferencePreview" alt="Kiki reference preview" class="reference-preview hidden"></label>
+</div>
+</div>
+<div class="tool-actions"><button class="primary-button" id="exportPromptPackBtn" type="button">Export my prompt pack</button><a class="secondary-button provider-link" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Open Google Flow ↗</a></div>
+<p class="helper-note">Export creates a text file on your phone with your current prompt, storyboard and dialogue. Provider access, generation features and credits depend on the external service.</p>
+</section>
+
 <section class="history-section">
       <div class="section-heading"><div><div class="eyebrow">PROMPT SAVES</div><h2>Saved ideas</h2></div><button class="text-button" id="clearPromptsBtn">Clear ideas</button></div>
       <div id="history" class="history-list"><div class="empty-state"><span>▤</span><b>No saved prompts yet</b><small>Save a prompt to reuse it later.</small></div></div>
     </section>
-    <section class="notice"><span>ⓘ</span><p><b>What this version does</b><br>AI Video Studio 3.0 is a free static website. It prepares prompts, opens external generators and organizes video files imported by you in this browser. It does not run an AI model, connect to Google Flow, or provide cloud storage or user accounts.</p></section>
+    <section class="notice"><span>ⓘ</span><p><b>What this version does</b><br>AI Video Studio 4.0 is a free static website. It prepares prompts, opens external generators and organizes video files imported by you in this browser. It does not run an AI model, connect to Google Flow, or provide cloud storage or user accounts.</p></section>
   </main>
-  <footer>© <span id="year"></span> AI Video Studio 3.0 <span>·</span> Free-first creator workspace</footer>
+  <footer>© <span id="year"></span> AI Video Studio 4.0 <span>·</span> Free-first creator workspace</footer>
   <script src="app.js"></script>
 </body>
 </html>
