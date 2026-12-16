@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="AI Video Studio 4.0 — plan prompts, launch external AI video tools, and organize downloaded video projects on your device.">
-  <title>AI Video Studio 4.0</title>
+  <meta name="description" content="AI Video Studio 5.0 — plan prompts, launch external AI video tools, and organize downloaded video projects on your device.">
+  <title>AI Video Studio 5.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="AI Video Studio home"><span class="brand-mark">✦</span><span>AI Video <b>Studio</b></span></a>
-    <span class="demo-pill"><i></i> VERSION 4.0</span>
+    <span class="demo-pill"><i></i> VERSION 5.0</span>
   </header>
   <main class="shell">
     <section class="hero">
@@ -75,7 +75,24 @@
 <div class="character-lock"><b>🔒 Character consistency guide</b><p>Bobo: cute black-and-white baby panda wearing the same blue hoodie. Kiki: cute pale-blue baby elephant with large pink inner ears and pink cheeks. Preserve their exact designs, proportions, faces and outfits. Never redesign Bobo as a monkey.</p></div>
 <div id="sceneList" class="scene-list"></div><div class="tool-actions"><button class="secondary-button" id="addSceneBtn" type="button">＋ Add scene</button><button class="primary-button" id="buildStoryboardBtn" type="button">Build complete Veo prompt</button></div>
 <textarea id="storyboardOutput" rows="8" placeholder="Your scene-by-scene prompt appears here…" readonly></textarea><button class="text-button" id="copyStoryboardBtn" type="button">Copy storyboard prompt</button></section>
-<section class="studio-tool card" id="dialogueStudio">
+
+<section class="studio-tool card" id="veoStudio">
+<div class="section-heading"><div><div class="eyebrow">05 · VEO PROMPT LAB</div><h2>Veo Prompt Generator</h2></div><span class="step-label">STRUCTURED PROMPTS</span></div>
+<p class="library-intro">Turn your idea and storyboard into a detailed, ready-to-paste video prompt. These controls prepare text only; generation happens in Google Flow.</p>
+<div class="settings-grid">
+<div><label class="field-label" for="veoShot">Shot type</label><select id="veoShot"><option>Wide establishing shot</option><option>Medium shot</option><option>Close-up reaction</option><option>Tracking shot</option><option>Over-the-shoulder shot</option></select></div>
+<div><label class="field-label" for="veoLighting">Lighting</label><select id="veoLighting"><option>Soft cinematic daylight</option><option>Warm golden-hour light</option><option>Bright colorful studio lighting</option><option>Moonlit blue atmosphere</option><option>Soft indoor lighting</option></select></div>
+<div><label class="field-label" for="veoMotion">Motion style</label><select id="veoMotion"><option>Smooth natural character animation</option><option>Playful exaggerated cartoon movement</option><option>Slow cinematic movement</option><option>Fast energetic action</option></select></div>
+</div>
+<label class="field-label" for="veoAudio">Audio direction</label><input id="veoAudio" maxlength="240" placeholder="Playful jungle ambience, soft footsteps and expressive character voices">
+<label class="field-label" for="veoExtra">Extra creative direction (optional)</label><textarea id="veoExtra" rows="3" maxlength="500" placeholder="Describe the mood, visual details or ending you want..."></textarea>
+<div class="tool-actions"><button class="primary-button" id="generateVeoBtn" type="button">Generate Veo prompt</button><button class="secondary-button" id="copyVeoBtn" type="button">Copy Veo prompt</button></div>
+<label class="field-label" for="veoOutput">Ready-to-paste Veo prompt</label><textarea id="veoOutput" rows="10" placeholder="Your structured Veo prompt will appear here..." readonly></textarea>
+<div class="tool-actions"><button class="secondary-button" id="exportScenesBtn" type="button">Export every scene separately</button><a class="secondary-button provider-link" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Open Google Flow ↗</a></div>
+<div id="sceneExports" class="scene-export-list"></div>
+<p class="helper-note">Scene exports are text files. For consistent results, upload the same official character reference images in Google Flow for each scene.</p>
+</section>
+\n<section class="studio-tool card" id="dialogueStudio">
 <div class="section-heading"><div><div class="eyebrow">05 · VOICE & DIALOGUE</div><h2>Character dialogue planner</h2></div><span class="step-label">VOICE NOTES</span></div>
 <div class="settings-grid"><div><label class="field-label" for="boboLine">Bobo's line</label><input id="boboLine" placeholder="Whoa! What's that?" maxlength="180"></div><div><label class="field-label" for="kikiLine">Kiki's line</label><input id="kikiLine" placeholder="Hehe! Look out!" maxlength="180"></div><div><label class="field-label" for="voiceStyle">Voice style</label><select id="voiceStyle"><option>Playful American English</option><option>Warm and gentle American English</option><option>High-energy cartoon comedy</option><option>Soft nursery-rhyme singing</option></select></div></div>
 <p class="helper-note">Bobo: cheerful, curious youthful voice. Kiki: sweet, expressive youthful voice. Use distinct voices, natural pauses and accurate lip sync.</p><button class="secondary-button" id="makeDialogueBtn" type="button">Create dialogue prompt</button><textarea id="dialogueOutput" rows="5" placeholder="Dialogue prompt appears here…" readonly></textarea><button class="text-button" id="copyDialogueBtn" type="button">Copy dialogue prompt</button></section>
@@ -116,9 +133,9 @@
       <div class="section-heading"><div><div class="eyebrow">PROMPT SAVES</div><h2>Saved ideas</h2></div><button class="text-button" id="clearPromptsBtn">Clear ideas</button></div>
       <div id="history" class="history-list"><div class="empty-state"><span>▤</span><b>No saved prompts yet</b><small>Save a prompt to reuse it later.</small></div></div>
     </section>
-    <section class="notice"><span>ⓘ</span><p><b>What this version does</b><br>AI Video Studio 4.0 is a free static website. It prepares prompts, opens external generators and organizes video files imported by you in this browser. It does not run an AI model, connect to Google Flow, or provide cloud storage or user accounts.</p></section>
+    <section class="notice"><span>ⓘ</span><p><b>What this version does</b><br>AI Video Studio 5.0 is a free static website. It prepares prompts, opens external generators and organizes video files imported by you in this browser. It does not run an AI model, connect to Google Flow, or provide cloud storage or user accounts.</p></section>
   </main>
-  <footer>© <span id="year"></span> AI Video Studio 4.0 <span>·</span> Free-first creator workspace</footer>
+  <footer>© <span id="year"></span> AI Video Studio 5.0 <span>·</span> Free-first creator workspace</footer>
   <script src="app.js"></script>
 </body>
 </html>
