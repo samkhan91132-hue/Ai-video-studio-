@@ -8,7 +8,7 @@ function status(m){$("status").textContent=m;$("status").classList.remove("hidde
 function updateCount(){$("charCount").textContent=$("prompt").value.length+" / 1200";}
 function setMode(next){mode=next;$("textTab").classList.toggle("active",mode==="text");$("imageTab").classList.toggle("active",mode==="image");$("textTab").setAttribute("aria-selected",String(mode==="text"));$("imageTab").setAttribute("aria-selected",String(mode==="image"));$("uploadPanel").classList.toggle("hidden",mode!=="image");}
 $("textTab").addEventListener("click",()=>setMode("text"));$("imageTab").addEventListener("click",()=>setMode("image"));
-$("boboPreset").addEventListener("click",()=>{$("prompt").value=BOBO_PROMPT;updateCount();status("Bobo & Kiki comedy prompt loaded.");});
+
 $("blankPreset").addEventListener("click",()=>{$("prompt").value="";updateCount();$("prompt").focus();status("Ready for a new idea.");});
 $("prompt").addEventListener("input",updateCount);
 $("enhanceBtn").addEventListener("click",()=>{let v=$("prompt").value.trim();if(!v)return status("Write a video idea first.");$("prompt").value=(v.replace(/[.!?]+$/,"")+". Maintain consistent character appearance and clothing in every frame. Use clear action, expressive reactions, smooth movement, coherent backgrounds and deliberate camera movement. Family-friendly polished storytelling. No text, subtitles, logos or watermark.").slice(0,1200);updateCount();status("Prompt improved using a built-in template.");});
