@@ -1,8 +1,14 @@
-# AI Video Studio 3.0 — free-first creator workspace
+# AI Video Studio 4.0 — free-first creator workspace
 
 Mobile-friendly static website hosted with GitHub Pages.
 
-## Version 3.0
+## Version 4.0 additions
+- Production dashboard with a six-stage checklist and local progress tracking.
+- Temporary Bobo and Kiki reference-image previews (not uploaded or permanently stored).
+- Export a text prompt pack containing the current main prompt, storyboard, dialogue and character continuity guide.
+- Quick launch link to Google Flow.
+
+## Version 3.0 tools retained
 - Prompt studio, Bobo & Kiki preset, image preview, Google Flow launch, saved ideas and local video library.
 - Scene-by-scene storyboard builder with setting, action, camera, expressions and sound.
 - Character continuity guide: Bobo is the black-and-white panda in a blue hoodie; Kiki is the pale-blue baby elephant with pink inner ears and pink cheeks.
@@ -11,11 +17,11 @@ Mobile-friendly static website hosted with GitHub Pages.
 - Local project manager to save, reopen and delete drafts.
 
 ## Important limitations
-This is a static front-end. It does not run an AI model or connect to Google Flow's private generation interface. No guaranteed free credits or views. Generate videos externally and import downloaded files into the local library.
-Projects and prompt ideas use browser localStorage; videos use IndexedDB. They stay on this browser/device and may be lost if site data is cleared or the device changes. Keep original video files and prompt backups elsewhere.
-No accounts, cloud sync, backend, secure API integration or API keys are included. Never put private API keys in front-end code.
+This is a static front-end. It does not run an AI model or connect to Google Flow's private generation interface. Video generation happens in the external provider. No guaranteed free credits or views.
+Projects, prompt ideas and dashboard checklist use browser localStorage; videos use IndexedDB. They stay on this browser/device and may be lost if site data is cleared or the device changes. Keep original video files and prompt backups elsewhere.
+Reference-image previews are temporary browser previews; upload those images separately to the external generator. No accounts, cloud sync, backend, secure API integration or API keys are included. Never put private API keys in front-end code.
 
 ## Files
 - `index.html`: page structure
 - `styles.css`: responsive styling
-- `app.js`: prompt tools, local library, storyboard, dialogue, metadata and projects
+- `app.js`: prompt tools, local library, storyboard, dialogue, metadata, projects and production dashboard
