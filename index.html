@@ -20,7 +20,7 @@
     <section class="hero">
       <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
       <h1>Ideas into <span>moving stories.</span></h1>
-      <p>Plan your next video with a smarter prompt workspace. Model generation will be connected in a later release.</p>
+      <p>Plan your next video here, then try real generation through a free community model when capacity is available.</p>
     </section>
 
     <section class="workspace card">
@@ -67,8 +67,20 @@
       </div>
 
       <button class="primary-button" id="generateBtn"><span>✦</span> Generate demo preview</button>
-      <p class="fine-print">Demo only: this creates a sample preview card, not a real AI-generated video or MP4.</p>
+      <p class="fine-print">This button creates a concept card only. Use the Free Community Models section below to open a real external generator.</p>
       <div id="status" class="status hidden" role="status"></div>
+    </section>
+
+    <section class="free-lab card">
+      <div class="eyebrow">FREE COMMUNITY MODELS</div>
+      <h2>Try real AI video generation</h2>
+      <p>Open a public Hugging Face video lab to generate a real clip. Sign in there to use your own eligible free ZeroGPU allowance. Availability and queues depend on Hugging Face.</p>
+      <a class="launch-button" href="https://huggingface.co/spaces/aloka307/fast-video-lab" target="_blank" rel="noopener noreferrer">Open free AI Video Lab <span aria-hidden="true">↗</span></a>
+      <div class="lab-options">
+        <div><b>Text to video</b><small>Wan2.1 Self-Forcing demo</small></div>
+        <div><b>Image to video</b><small>Wan2.2 Fast Image Animator</small></div>
+      </div>
+      <p class="lab-note">Your prompt or uploaded image is processed by the external Hugging Face Space, not by this GitHub website. Check its privacy and usage terms before uploading personal or sensitive images.</p>
     </section>
 
     <section id="resultSection" class="result card hidden">
@@ -99,7 +111,7 @@
     </section>
 
     <section class="notice">
-      <span>ⓘ</span><p><b>About demo mode</b><br>This starter project does not call an AI model, use paid APIs, or generate MP4 files. It lets you test the interface and save ideas in this browser. A real model endpoint can be added later.</p>
+      <span>ⓘ</span><p><b>About demo mode</b><br>The concept preview and saved library run in this browser. Real video generation opens a separate public Hugging Face Space and uses that service's GPU quota, queue and privacy rules. This site does not store generated MP4 files.</p>
     </section>
   </main>
 
