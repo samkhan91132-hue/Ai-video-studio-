@@ -3,119 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="AI Video Studio — a simple workspace for planning AI videos.">
-  <title>AI Video Studio</title>
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="AI Video Studio 2.0 — plan prompts, launch external AI video tools, and organize downloaded video projects on your device.">
+  <title>AI Video Studio 2.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="AI Video Studio home">
-      <span class="brand-mark">✦</span><span>AI Video <b>Studio</b></span>
-    </a>
-    <span class="demo-pill"><i></i> DEMO MODE</span>
+    <a class="brand" href="#" aria-label="AI Video Studio home"><span class="brand-mark">✦</span><span>AI Video <b>Studio</b></span></a>
+    <span class="demo-pill"><i></i> VERSION 2.0</span>
   </header>
-
   <main class="shell">
     <section class="hero">
       <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
-      <h1>Ideas into <span>moving stories.</span></h1>
-      <p>Plan your next video here, then try real generation through a free community model when capacity is available.</p>
+      <h1>Make ideas <span>move.</span></h1>
+      <p>Prepare your prompts, create with an AI video service, then bring your finished MP4s back into your personal project library.</p>
     </section>
 
     <section class="workspace card">
-      <div class="section-heading">
-        <div><div class="eyebrow">CREATE</div><h2>Start a new video</h2></div>
-        <span class="step-label">01 / PROMPT</span>
+      <div class="section-heading"><div><div class="eyebrow">01 · CREATE</div><h2>Build your video prompt</h2></div><span class="step-label">PROMPT STUDIO</span></div>
+      <div class="preset-row">
+        <button class="preset-button" id="boboPreset">🐼🐘 Bobo & Kiki comedy</button>
+        <button class="preset-button" id="blankPreset">＋ Start from scratch</button>
       </div>
-
       <div class="tabs" role="tablist" aria-label="Creation type">
         <button class="tab active" id="textTab" role="tab" aria-selected="true">✦ Text to video</button>
         <button class="tab" id="imageTab" role="tab" aria-selected="false">▧ Image to video</button>
       </div>
-
       <label class="field-label" for="prompt">Describe your video</label>
-      <textarea id="prompt" rows="4" placeholder="A tiny astronaut walks through a glowing garden on a distant planet..."></textarea>
-      <div class="prompt-footer">
-        <span id="charCount">0 / 600</span>
-        <button class="text-button" id="enhanceBtn">✧ Enhance prompt</button>
-      </div>
-
+      <textarea id="prompt" rows="5" maxlength="1200" placeholder="Describe the characters, action, setting, camera movement and visual style..."></textarea>
+      <div class="prompt-footer"><span id="charCount">0 / 1200</span><button class="text-button" id="enhanceBtn">✧ Improve prompt</button></div>
       <div id="uploadPanel" class="upload-panel hidden">
-        <label class="upload-box" for="imageUpload">
-          <span class="upload-icon">＋</span>
-          <b>Choose a reference image</b>
-          <small>PNG, JPG or WEBP · up to 5 MB</small>
-          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp">
-        </label>
+        <label class="upload-box" for="imageUpload"><span class="upload-icon">＋</span><b>Choose a character reference image</b><small>PNG, JPG or WEBP · up to 10 MB</small><input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
         <div id="imagePreview" class="image-preview hidden"></div>
+        <p class="helper-note">The image preview stays in this browser. To use it in an external generator, upload it there separately.</p>
       </div>
-
       <div class="settings-grid">
-        <div>
-          <label class="field-label" for="duration">Duration</label>
-          <select id="duration"><option>5 seconds</option><option>10 seconds</option></select>
-        </div>
-        <div>
-          <label class="field-label" for="ratio">Aspect ratio</label>
-          <select id="ratio"><option value="9:16">9:16 · Shorts / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select>
-        </div>
-        <div>
-          <label class="field-label" for="style">Visual style</label>
-          <select id="style"><option>Cinematic</option><option>3D cartoon</option><option>Realistic</option><option>Anime</option><option>Product commercial</option></select>
-        </div>
+        <div><label class="field-label" for="duration">Target duration</label><select id="duration"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option></select></div>
+        <div><label class="field-label" for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 · Shorts</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select></div>
+        <div><label class="field-label" for="style">Visual style</label><select id="style"><option>Premium 3D cartoon</option><option>Cinematic</option><option>Realistic</option><option>Anime</option><option>Product commercial</option></select></div>
       </div>
-
-      <button class="primary-button" id="generateBtn"><span>✦</span> Generate demo preview</button>
-      <p class="fine-print">This button creates a concept card only. Use the Free Community Models section below to open a real external generator.</p>
-      <div id="status" class="status hidden" role="status"></div>
+      <button class="primary-button" id="copyPromptBtn">Copy prompt for your video generator</button>
+      <p class="fine-print">This workspace prepares and copies prompts. It does not generate video by itself.</p>
+      <div id="status" class="status hidden" role="status" aria-live="polite"></div>
     </section>
 
     <section class="free-lab card">
-      <div class="eyebrow">FREE COMMUNITY MODELS</div>
-      <h2>Try real AI video generation</h2>
-      <p>Open a public Hugging Face video lab to generate a real clip. Sign in there to use your own eligible free ZeroGPU allowance. Availability and queues depend on Hugging Face.</p>
-      <a class="launch-button" href="https://huggingface.co/spaces/aloka307/fast-video-lab" target="_blank" rel="noopener noreferrer">Open free AI Video Lab <span aria-hidden="true">↗</span></a>
+      <div class="eyebrow">02 · GENERATE EXTERNALLY</div>
+      <h2>Choose your AI video generator</h2>
+      <p>Open Google Flow in a separate tab, paste your prompt, generate your clip and download it. Availability, credits and account requirements are controlled by Google.</p>
+      <a class="launch-button" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Open Google Flow <span aria-hidden="true">↗</span></a>
       <div class="lab-options">
-        <div><b>Text to video</b><small>Wan2.1 Self-Forcing demo</small></div>
-        <div><b>Image to video</b><small>Wan2.2 Fast Image Animator</small></div>
+        <div><b>Text-to-video</b><small>Generate a scene from your prompt</small></div>
+        <div><b>Image-to-video</b><small>Upload your character reference in Flow</small></div>
       </div>
-      <p class="lab-note">Your prompt or uploaded image is processed by the external Hugging Face Space, not by this GitHub website. Check its privacy and usage terms before uploading personal or sensitive images.</p>
+      <p class="lab-note">Google Flow is an external service, not embedded or controlled by this website. Check its current availability, terms and privacy settings.</p>
     </section>
 
-    <section id="resultSection" class="result card hidden">
-      <div class="section-heading">
-        <div><div class="eyebrow">YOUR CONCEPT</div><h2>Preview created</h2></div>
-        <span class="complete-pill">✓ READY</span>
-      </div>
-      <div class="preview-stage" id="previewStage">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="preview-spark">✦</div>
-        <div class="preview-copy"><span>AI VIDEO STUDIO</span><strong>Your next story<br>starts here.</strong><small>CONCEPT PREVIEW · NOT A VIDEO</small></div>
-      </div>
-      <div class="result-details">
-        <div><small>YOUR PROMPT</small><p id="resultPrompt"></p></div>
-        <div class="result-meta"><span id="resultStyle"></span><span id="resultDuration"></span><span id="resultRatio"></span></div>
-      </div>
-      <button class="secondary-button" id="saveBtn">＋ Save to my concepts</button>
+    <section class="library card">
+      <div class="section-heading"><div><div class="eyebrow">03 · ORGANIZE</div><h2>My video library</h2></div><span class="step-label">ON THIS DEVICE</span></div>
+      <p class="library-intro">Import MP4 or WebM videos you have already downloaded. Files are stored locally in this browser on this device, not uploaded to a cloud account.</p>
+      <label class="import-button" for="videoImport">＋ Import a finished video<input id="videoImport" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+      <div id="videoLibrary" class="video-library"><div class="empty-state"><span>▣</span><b>No videos imported yet</b><small>Your downloaded clips will appear here.</small></div></div>
+      <p class="helper-note">Tip: If your browser data is cleared or you change devices, locally stored projects may be lost. Keep your original MP4 files in your phone's Gallery too.</p>
     </section>
 
     <section class="history-section">
-      <div class="section-heading">
-        <div><div class="eyebrow">LIBRARY</div><h2>My concepts</h2></div>
-        <button class="text-button" id="clearBtn">Clear history</button>
-      </div>
-      <div id="history" class="history-list">
-        <div class="empty-state"><span>▤</span><b>No saved concepts yet</b><small>Your saved ideas will appear here.</small></div>
-      </div>
+      <div class="section-heading"><div><div class="eyebrow">PROMPT SAVES</div><h2>Saved ideas</h2></div><button class="text-button" id="clearPromptsBtn">Clear ideas</button></div>
+      <div id="history" class="history-list"><div class="empty-state"><span>▤</span><b>No saved prompts yet</b><small>Save a prompt to reuse it later.</small></div></div>
     </section>
-
-    <section class="notice">
-      <span>ⓘ</span><p><b>About demo mode</b><br>The concept preview and saved library run in this browser. Real video generation opens a separate public Hugging Face Space and uses that service's GPU quota, queue and privacy rules. This site does not store generated MP4 files.</p>
-    </section>
+    <section class="notice"><span>ⓘ</span><p><b>What this version does</b><br>AI Video Studio 2.0 is a free static website. It prepares prompts, opens external generators and organizes video files imported by you in this browser. It does not run an AI model, connect to Google Flow, or provide cloud storage or user accounts.</p></section>
   </main>
-
-  <footer>© <span id="year"></span> AI Video Studio <span>·</span> Built to start at ₹0</footer>
+  <footer>© <span id="year"></span> AI Video Studio 2.0 <span>·</span> Free-first creator workspace</footer>
   <script src="app.js"></script>
 </body>
 </html>
