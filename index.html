@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="AI Video Studio — a simple workspace for planning AI videos.">
+  <title>AI Video Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AI Video Studio home">
+      <span class="brand-mark">✦</span><span>AI Video <b>Studio</b></span>
+    </a>
+    <span class="demo-pill"><i></i> DEMO MODE</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+      <h1>Ideas into <span>moving stories.</span></h1>
+      <p>Plan your next video with a smarter prompt workspace. Model generation will be connected in a later release.</p>
+    </section>
+
+    <section class="workspace card">
+      <div class="section-heading">
+        <div><div class="eyebrow">CREATE</div><h2>Start a new video</h2></div>
+        <span class="step-label">01 / PROMPT</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Creation type">
+        <button class="tab active" id="textTab" role="tab" aria-selected="true">✦ Text to video</button>
+        <button class="tab" id="imageTab" role="tab" aria-selected="false">▧ Image to video</button>
+      </div>
+
+      <label class="field-label" for="prompt">Describe your video</label>
+      <textarea id="prompt" rows="4" placeholder="A tiny astronaut walks through a glowing garden on a distant planet..."></textarea>
+      <div class="prompt-footer">
+        <span id="charCount">0 / 600</span>
+        <button class="text-button" id="enhanceBtn">✧ Enhance prompt</button>
+      </div>
+
+      <div id="uploadPanel" class="upload-panel hidden">
+        <label class="upload-box" for="imageUpload">
+          <span class="upload-icon">＋</span>
+          <b>Choose a reference image</b>
+          <small>PNG, JPG or WEBP · up to 5 MB</small>
+          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div id="imagePreview" class="image-preview hidden"></div>
+      </div>
+
+      <div class="settings-grid">
+        <div>
+          <label class="field-label" for="duration">Duration</label>
+          <select id="duration"><option>5 seconds</option><option>10 seconds</option></select>
+        </div>
+        <div>
+          <label class="field-label" for="ratio">Aspect ratio</label>
+          <select id="ratio"><option value="9:16">9:16 · Shorts / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select>
+        </div>
+        <div>
+          <label class="field-label" for="style">Visual style</label>
+          <select id="style"><option>Cinematic</option><option>3D cartoon</option><option>Realistic</option><option>Anime</option><option>Product commercial</option></select>
+        </div>
+      </div>
+
+      <button class="primary-button" id="generateBtn"><span>✦</span> Generate demo preview</button>
+      <p class="fine-print">Demo only: this creates a sample preview card, not a real AI-generated video or MP4.</p>
+      <div id="status" class="status hidden" role="status"></div>
+    </section>
+
+    <section id="resultSection" class="result card hidden">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR CONCEPT</div><h2>Preview created</h2></div>
+        <span class="complete-pill">✓ READY</span>
+      </div>
+      <div class="preview-stage" id="previewStage">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="preview-spark">✦</div>
+        <div class="preview-copy"><span>AI VIDEO STUDIO</span><strong>Your next story<br>starts here.</strong><small>CONCEPT PREVIEW · NOT A VIDEO</small></div>
+      </div>
+      <div class="result-details">
+        <div><small>YOUR PROMPT</small><p id="resultPrompt"></p></div>
+        <div class="result-meta"><span id="resultStyle"></span><span id="resultDuration"></span><span id="resultRatio"></span></div>
+      </div>
+      <button class="secondary-button" id="saveBtn">＋ Save to my concepts</button>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">LIBRARY</div><h2>My concepts</h2></div>
+        <button class="text-button" id="clearBtn">Clear history</button>
+      </div>
+      <div id="history" class="history-list">
+        <div class="empty-state"><span>▤</span><b>No saved concepts yet</b><small>Your saved ideas will appear here.</small></div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span>ⓘ</span><p><b>About demo mode</b><br>This starter project does not call an AI model, use paid APIs, or generate MP4 files. It lets you test the interface and save ideas in this browser. A real model endpoint can be added later.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> AI Video Studio <span>·</span> Built to start at ₹0</footer>
+  <script src="app.js"></script>
+</body>
+</html>
